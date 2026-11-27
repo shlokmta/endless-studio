@@ -11,7 +11,7 @@
 //
 //  Abandoned checkout: when a Graduation Studio payment ends as
 //  expired / canceled / failed, ONE reminder ("Still in your bag")
-//  is scheduled for 1 hour later — unless that person has since
+//  is scheduled REMIND_DELAY_MIN minutes later — unless that person has since
 //  paid or started a newer checkout. If they pay before it goes
 //  out, the scheduled reminder is cancelled.
 //
@@ -26,7 +26,7 @@ const REPLY_TO = "info@endless-studio.eu";
 
 const BASE = "https://www.endless-studio.eu";
 const REMIND_SUBJECT = "Still in your bag";      // used to find our own reminders again
-const REMIND_DELAY_MIN = 60;
+const REMIND_DELAY_MIN = 15;
 // product name (as stored in Mollie metadata) → id on graduation-studio.html
 const PRODUCT_IDS = { "BSA 2027 Zip Up": "bsa-zip", "ISA 2027 Zip Up": "isa-zip27" };
 
@@ -100,7 +100,7 @@ function reminderEmail(m) {
   return { subject: `${REMIND_SUBJECT} — ${m.product}`, html, text };
 }
 
-// One reminder per person, scheduled 1 hour out, only if they haven't
+// One reminder per person, scheduled REMIND_DELAY_MIN minutes out, only if they haven't
 // paid for it since and haven't started a newer checkout.
 async function maybeRemind(payment) {
   const m = payment.metadata || {};
