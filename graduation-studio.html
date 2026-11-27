@@ -557,10 +557,13 @@ var pad=function(n){return ('0'+n).slice(-2);};
 
 /* catalogue — current year on top, archive below */
 var CURRENT=2027;
+/* random cover photo on every visit; neighbouring cards start on different shots */
+var SHUFFLE=Math.floor(Math.random()*12);
 function card(p,i,archived){
+  var n=p.imgs.length, a=(SHUFFLE+i)%n, b=(a+1)%n;
   return '<button type="button" class="card" data-open="'+p.id+'" data-school="'+p.school+'">'
-    + '<div class="ph print"><img src="'+src(p.imgs[0])+'" alt="'+p.name+' — '+p.colour+'" loading="lazy" />'
-    + (p.imgs[1]?'<img class="alt" src="'+src(p.imgs[1])+'" alt="" loading="lazy" />':'')
+    + '<div class="ph print"><img src="'+src(p.imgs[a])+'" alt="'+p.name+' — '+p.colour+'" loading="lazy" />'
+    + (n>1?'<img class="alt" src="'+src(p.imgs[b])+'" alt="" loading="lazy" />':'')
     + '<span class="no">N° '+pad(i+1)+'</span>'
     + (archived?'<span class="arch">Archived</span>':'<span class="lk" title="Class code required">'+LOCK+'</span>')+'</div>'
     + '<div class="card-meta"><div><b>'+p.name+'</b>'+p.colour+'<br><span class="sch">'+SCHOOLS[p.school]+'</span></div>'
