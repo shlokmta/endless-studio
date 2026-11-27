@@ -149,6 +149,64 @@
   .card-meta .sch{color:var(--s-ink-2)}
   .card-meta .view{white-space:nowrap;border-bottom:1.5px solid var(--s-ink);padding-bottom:1px}
 
+  [hidden]{display:none!important}
+  /* ── 2027 empty state + archive divider ── */
+  .empty27{grid-column:1/-1;border:1.5px dashed rgba(21,20,18,.35);padding:clamp(2rem,5vw,3.6rem) clamp(1.2rem,3vw,2.4rem);
+    display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap}
+  .empty27 b{display:block;font-weight:800;font-size:clamp(1.2rem,2.2vw,1.7rem);text-transform:uppercase;letter-spacing:-.01em}
+  .empty27 span{display:block;font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:var(--s-ink-2);margin-top:.6rem;line-height:1.8;max-width:56ch}
+  .empty27 a{font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;background:var(--s-ink);color:var(--sheet);
+    padding:.9rem 1.4rem;border-radius:100px;white-space:nowrap;transition:opacity .25s}
+  .empty27 a:hover{opacity:.85}
+  .divider{display:flex;align-items:center;gap:1rem;margin:clamp(2.6rem,6vw,4.6rem) 0 clamp(1.2rem,2.4vw,1.8rem)}
+  .divider::before,.divider::after{content:"";flex:1;height:0;border-top:1.5px solid var(--s-line);border-bottom:1.5px solid var(--s-line);padding-top:3px}
+  .divider span{font-family:var(--mono);font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;border:1.5px solid var(--s-ink);
+    border-radius:100px;padding:.55rem 1.1rem;white-space:nowrap;background:var(--sheet)}
+  .arch-head{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;flex-wrap:wrap;margin-bottom:clamp(1.3rem,2.4vw,1.8rem)}
+  .arch-head h2{font-weight:800;font-size:clamp(1.4rem,2.4vw,2rem);line-height:1;text-transform:uppercase;letter-spacing:-.01em}
+  .arch-head p{font-family:var(--mono);font-size:.64rem;letter-spacing:.06em;text-transform:uppercase;line-height:1.8;color:var(--s-ink-2);max-width:48ch}
+  .card .arch{position:absolute;top:.65rem;right:.7rem;z-index:2;font-family:var(--mono);font-size:.54rem;letter-spacing:.12em;text-transform:uppercase;
+    background:var(--s-ink);color:var(--sheet);padding:.3rem .55rem;border-radius:100px}
+  .grid.archive .ph img:first-child{filter:saturate(.75) contrast(1.02) sepia(.1)}
+  .closed{border:1.5px solid var(--s-ink);padding:1rem;margin-top:.2rem}
+  .closed b{display:block;font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase}
+  .closed p{font-size:.86rem;line-height:1.6;color:#3a3732;margin:.5rem 0 .9rem}
+  .closed a{display:block;text-align:center;background:var(--s-ink);color:var(--sheet);padding:1rem;font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase}
+  .closed a:hover{opacity:.86}
+
+  /* ── price, size chart, order form ── */
+  .pv-price{display:block;font-family:var(--mono);font-size:.95rem;letter-spacing:.04em;margin-top:.5rem}
+  .sz-row{display:flex;justify-content:space-between;align-items:baseline}
+  .sz-chart{background:none;border:none;cursor:pointer;font-family:var(--mono);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--s-ink);text-decoration:underline;text-underline-offset:3px;padding:0;margin-bottom:.6rem}
+  .order{display:none;margin-top:.7rem;border:1.5px solid var(--s-ink);padding:1rem}
+  .order.open{display:block;animation:pvIn .35s var(--ease)}
+  .order .ok{font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:#2E7D4F;margin-bottom:.8rem;display:block}
+  .order label{display:block;font-family:var(--mono);font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--s-ink-2);margin:.7rem 0 .3rem}
+  .order input[type=text],.order input[type=email]{width:100%;border:none;border-bottom:1.5px solid var(--s-ink);background:transparent;outline:none;
+    font-family:var(--sans);font-size:.95rem;padding:.4rem 0;color:var(--s-ink)}
+  .o-row{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:.9rem}
+  .qty{display:flex;align-items:center;border:1.5px solid var(--s-ink)}
+  .qty button{width:34px;height:34px;border:none;background:none;cursor:pointer;font-size:1rem}
+  .qty span{min-width:28px;text-align:center;font-family:var(--mono);font-size:.85rem}
+  .o-total{font-family:var(--mono);font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;text-align:right}
+  .o-total b{display:block;font-size:1.25rem;letter-spacing:0}
+  .o-sum{font-family:var(--mono);font-size:.6rem;letter-spacing:.06em;text-transform:uppercase;color:var(--s-ink-2);margin-top:.8rem}
+  .pay{margin-top:.9rem}
+  .pay:disabled{opacity:.55;cursor:progress}
+  .chart-ov{position:fixed;inset:0;z-index:300;background:rgba(10,10,10,.55);display:none;align-items:center;justify-content:center;padding:1rem}
+  .chart-ov.open{display:flex;animation:pvIn .3s var(--ease)}
+  .chart-box{background:var(--sheet);color:var(--s-ink);border:1.5px solid var(--s-ink);width:min(560px,100%);max-height:90vh;overflow:auto;box-shadow:0 30px 70px -20px rgba(0,0,0,.6)}
+  .chart-head{display:flex;justify-content:space-between;align-items:flex-start;padding:1rem 1.1rem;border-bottom:1.5px solid var(--s-ink)}
+  .chart-head b{display:block;font-weight:800;text-transform:uppercase;font-size:1.05rem}
+  .chart-head span{font-family:var(--mono);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--s-ink-2)}
+  .chart-head button{background:none;border:1.5px solid var(--s-ink);border-radius:50%;width:30px;height:30px;cursor:pointer}
+  .chart-box table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:.78rem}
+  .chart-box th{font-size:.56rem;letter-spacing:.12em;text-transform:uppercase;color:var(--s-ink-2);font-weight:400;padding:.8rem .6rem;text-align:center;border-bottom:1px solid rgba(21,20,18,.25)}
+  .chart-box td{padding:.7rem .6rem;text-align:center;border-bottom:1px solid rgba(21,20,18,.12)}
+  .chart-box th:first-child,.chart-box td:first-child{text-align:left;padding-left:1.1rem;font-weight:700}
+  .chart-note{font-family:var(--mono);font-size:.58rem;letter-spacing:.06em;text-transform:uppercase;color:var(--s-ink-2);padding:.9rem 1.1rem;line-height:1.7}
+
   /* ── PRODUCT VIEW (overlay sheet) ── */
   .pv{position:fixed;inset:0;z-index:200;display:none;background:rgba(10,10,10,.55);
     -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:clamp(.6rem,2vw,1.6rem);overflow:auto}
@@ -294,7 +352,7 @@
       <section class="cat" id="catalogue">
         <div class="s-bar">
           <span>Endless Studio · Graduation Studio</span>
-          <span class="c">Class of 2027 Catalogue</span>
+          <span class="c">Class of 2027 · Archive 2026</span>
           <span class="r" id="count">07 pieces</span>
         </div>
         <div class="cat-head">
@@ -308,7 +366,14 @@
           </div>
           <div class="chips" id="chips"></div>
         </div>
-        <div class="grid" id="grid"></div>
+        <div class="grid" id="grid27"></div>
+
+        <div class="divider" role="separator"><span>Archive · Class of 2026</span></div>
+        <div class="arch-head">
+          <h2>Class of 2026</h2>
+          <p>The archive — every piece we designed and made for the graduating class of 2026. This collection is closed for orders.</p>
+        </div>
+        <div class="grid archive" id="grid26"></div>
         <div class="s-foot">
           <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="20" cy="20" r="11"/><circle cx="20" cy="20" r="3.5"/><path d="M20 3v10M20 27v10M3 20h10M27 20h10"/></svg>
           <span class="c">Always Grateful — Class of 2027</span>
@@ -338,10 +403,16 @@
           <span class="pv-school" id="pvSchool"></span>
           <h3 class="pv-name" id="pvName"></h3>
           <span class="pv-col" id="pvCol"></span>
+          <span class="pv-price" id="pvPrice" hidden></span>
           <p class="pv-desc" id="pvDesc"></p>
           <ul class="specs" id="pvSpecs"></ul>
-          <span class="sz-lbl">Size</span>
+          <div class="sz-row"><span class="sz-lbl" id="pvSzLbl">Size</span><button type="button" class="sz-chart" id="pvChartBtn" hidden>Size chart</button></div>
           <div class="sizes" id="pvSizes"></div>
+          <div class="closed" id="pvClosed" hidden>
+            <b>Archived · Class of 2026</b>
+            <p>This collection is closed. Want something like it for your class?</p>
+            <a href="contact.html?type=Grad%20Project">Enquire for your class →</a>
+          </div>
           <button type="button" class="buy" id="pvBuy">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="11" width="16" height="10" rx="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
             <span>Purchase — class code required</span>
@@ -354,9 +425,33 @@
             </div>
             <div class="gate-msg" id="gateMsg"></div>
           </form>
-          <p class="pv-fine">Only students of this school can order. No code yet? Your class rep shares it when the order window opens — or ask us at <a href="mailto:info@endless-studio.eu?subject=Graduation%20Studio%20Access">info@endless-studio.eu</a>.</p>
+          <form class="order" id="order" autocomplete="on" novalidate>
+            <span class="ok">✓ Code accepted — complete your order</span>
+            <label for="oName">Full name</label>
+            <input type="text" id="oName" name="name" autocomplete="name" placeholder="First and last name" />
+            <label for="oEmail">Email</label>
+            <input type="email" id="oEmail" name="email" autocomplete="email" placeholder="you@example.com" />
+            <div class="o-row">
+              <div><label style="margin-top:0">Quantity</label>
+                <div class="qty"><button type="button" id="qMinus" aria-label="Less">−</button><span id="qVal">1</span><button type="button" id="qPlus" aria-label="More">+</button></div></div>
+              <div class="o-total">Total<b id="oTotal">€0.00</b></div>
+            </div>
+            <div class="o-sum" id="oSum">Size: —</div>
+            <button type="submit" class="buy pay" id="payBtn">Pay with iDEAL →</button>
+            <div class="gate-msg" id="orderMsg"></div>
+          </form>
+          <p class="pv-fine" id="pvFine">Only students of this school can order. No code yet? Your class rep shares it when the order window opens — or ask us at <a href="mailto:info@endless-studio.eu?subject=Graduation%20Studio%20Access">info@endless-studio.eu</a>.</p>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- SIZE CHART -->
+  <div class="chart-ov" id="chartOv" role="dialog" aria-modal="true" aria-labelledby="chartTitle">
+    <div class="chart-box">
+      <div class="chart-head"><div><b id="chartTitle">Size chart</b><span id="chartSub">All measurements in cm</span></div><button type="button" id="chartClose" aria-label="Close size chart">✕</button></div>
+      <table id="chartTable"></table>
+      <p class="chart-note" id="chartNote"></p>
     </div>
   </div>
 
@@ -409,6 +504,7 @@
    second = model shot; more are optional).
    ───────────────────────────────────────────────────────────── */
 var SCHOOLS = {
+  BSA:  'British School of Amsterdam',
   ISE:  'International School Eindhoven',
   ISA:  'International School Almere',
   EUC:  'Erasmus University College',
@@ -416,31 +512,39 @@ var SCHOOLS = {
 };
 var P = 'assets/studio/';
 var products = [
-  {id:'ise-black', school:'ISE', name:'ISE Graduation Hoodie', short:'ISE Grad Hoodie', colour:'Black',
+  {id:'bsa-zip', year:2027, price:45, sizes:['XS','S','M','L','XL'], chart:'hoodie', school:'BSA', name:'BSA 2027 Zip Up', short:'BSA Zip Up', colour:'Navy',
+   imgs:['bsa27-back','bsa27-model','bsa27-front','bsa27-design'],
+   desc:'An oversized, boxy double-zip hoodie for the British School of Amsterdam class of 2027. Every name in the year group sits on the back under "Graduation Class Of — Twenty~twenty seven", over a swallow motif, with the ES monogram and BSA at the chest — finished in a blend of embroidery and DTF print.',
+   specs:[['Fabric','350 GSM cotton'],['Decoration','Embroidery + DTF print'],['Closure','Double zip'],['Fit','Oversized, boxy']]},
+  {id:'isa-zip27', year:2027, price:45, sizes:['XS','S','M','L','XL'], chart:'hoodie', school:'ISA', name:'ISA 2027 Zip Up', short:'ISA Zip Up', colour:'Navy',
+   imgs:['isa27-back','isa27-model','isa27-front','isa27-design'],
+   desc:'An oversized, boxy double-zip hoodie for the International School Almere class of 2027. Every name in the year group sits on the back under "Graduation Class Of — Twenty~twenty seven", set over a koi fish motif, with the ES monogram and a crest at the chest — finished in a blend of embroidery and DTF print.',
+   specs:[['Fabric','350 GSM cotton'],['Decoration','Embroidery + DTF print'],['Closure','Double zip'],['Fit','Oversized, boxy']]},
+  {id:'ise-black', year:2026, school:'ISE', name:'ISE Graduation Hoodie', short:'ISE Grad Hoodie', colour:'Black',
    imgs:['ise-black-hanger','ise-black-model'],
    desc:'The signature piece. Full-width “Graduation Class Of” back embroidery with the school name and year — the hoodie the whole class wears home.',
    specs:[['Fabric','350 GSM fleece'],['Detail','Full-back embroidery'],['Fit','Oversized']]},
-  {id:'isa-varsity', school:'ISA', name:'ISA Varsity Jacket', short:'ISA Varsity', colour:'Navy / Cream',
+  {id:'isa-varsity', year:2026, school:'ISA', name:'ISA Varsity Jacket', short:'ISA Varsity', colour:'Navy / Cream',
    imgs:['isa-varsity-hanger','isa-varsity-model'],
    desc:'The classic. Heavyweight Melton wool body with contrast cream sleeves, chain-stitch and felt embroidery on the chest, back and sleeves — the class years stitched to last.',
    specs:[['Fabric','Melton wool'],['Detail','Embroidery all-over'],['Fit','Classic oversized']]},
-  {id:'ise-olive', school:'ISE', name:'ISE Graduation Hoodie', short:'ISE Grad Hoodie', colour:'Olive',
-   imgs:['ise-olive-flat','ise-olive-model','ise-embroidery'],
-   desc:'The same full-back embroidery in olive with cream thread — shown here with a close-up of the stitch.',
+  {id:'ise-olive', year:2026, school:'ISE', name:'ISE Graduation Hoodie', short:'ISE Grad Hoodie', colour:'Olive',
+   imgs:['ise-olive-flat','ise-olive-model'],
+   desc:'The same full-back embroidery in olive with cream thread.',
    specs:[['Detail','Full-back embroidery'],['Thread','Cream'],['Fit','Oversized']]},
-  {id:'euc-brown', school:'EUC', name:'EUC Graduation Jersey', short:'EUC Jersey', colour:'Brown / Pink',
+  {id:'euc-brown', year:2026, school:'EUC', name:'EUC Graduation Jersey', short:'EUC Jersey', colour:'Brown / Pink',
    imgs:['euc-brown-flat','euc-brown-model','euc-brown-model2'],
    desc:'A retro football jersey in deep brown with a soft pink collar and cuffs — tonal pinstripes, embroidered monogram and crest, and the college scripted across the chest.',
    specs:[['Fabric','Knit jersey'],['Detail','Embroidered crest'],['Fit','Regular']]},
-  {id:'isa-names', school:'ISA', name:'ISA Class Hoodie', short:'ISA Class Hoodie', colour:'Navy',
+  {id:'isa-names', year:2026, school:'ISA', name:'ISA Class Hoodie', short:'ISA Class Hoodie', colour:'Navy',
    imgs:['isa-names-hanger','isa-names-model'],
    desc:'Every name in the year group embroidered on the back, under “Graduation Class Of”. One hoodie that carries the whole class.',
    specs:[['Detail','Full-back name embroidery'],['Thread','Cream'],['Fit','Oversized']]},
-  {id:'euc-cream', school:'EUC', name:'EUC Graduation Jersey', short:'EUC Jersey', colour:'Cream / Brown',
+  {id:'euc-cream', year:2026, school:'EUC', name:'EUC Graduation Jersey', short:'EUC Jersey', colour:'Cream / Brown',
    imgs:['euc-cream-flat','euc-cream-model'],
    desc:'The jersey, reversed — cream body with brown collar and cuffs, and the college scripted across the chest.',
    specs:[['Fabric','Knit jersey'],['Detail','Embroidered crest'],['Fit','Regular']]},
-  {id:'aics-varsity', school:'AICS', name:'AICS Varsity Jacket', short:'AICS Varsity', colour:'Forest / Cream',
+  {id:'aics-varsity', year:2026, school:'AICS', name:'AICS Varsity Jacket', short:'AICS Varsity', colour:'Forest / Cream',
    imgs:['aics-varsity-hanger'],
    desc:'Forest-green body, cream sleeves and striped trims, with AICS lettering at the chest and the class number on the sleeve.',
    specs:[['Detail','Embroidered lettering'],['Trim','Striped rib'],['Fit','Classic']]}
@@ -451,17 +555,26 @@ function byId(id){for(var i=0;i<products.length;i++) if(products[i].id===id) ret
 var LOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="11" width="16" height="10" rx="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
 var pad=function(n){return ('0'+n).slice(-2);};
 
-/* catalogue */
-var grid=document.getElementById('grid');
-grid.innerHTML = products.map(function(p){
+/* catalogue — current year on top, archive below */
+var CURRENT=2027;
+function card(p,i,archived){
   return '<button type="button" class="card" data-open="'+p.id+'" data-school="'+p.school+'">'
     + '<div class="ph print"><img src="'+src(p.imgs[0])+'" alt="'+p.name+' — '+p.colour+'" loading="lazy" />'
     + (p.imgs[1]?'<img class="alt" src="'+src(p.imgs[1])+'" alt="" loading="lazy" />':'')
-    + '<span class="no">N° '+pad(p.no+1)+'</span><span class="lk" title="Class code required">'+LOCK+'</span></div>'
+    + '<span class="no">N° '+pad(i+1)+'</span>'
+    + (archived?'<span class="arch">Archived</span>':'<span class="lk" title="Class code required">'+LOCK+'</span>')+'</div>'
     + '<div class="card-meta"><div><b>'+p.name+'</b>'+p.colour+'<br><span class="sch">'+SCHOOLS[p.school]+'</span></div>'
     + '<span class="view">View</span></div></button>';
-}).join('');
+}
+var cur27=products.filter(function(p){return p.year===CURRENT;});
+var arch=products.filter(function(p){return p.year!==CURRENT;});
+var grid27=document.getElementById('grid27'), grid26=document.getElementById('grid26');
+grid27.innerHTML = cur27.length ? cur27.map(function(p,i){return card(p,i,false);}).join('')
+  : '<div class="empty27"><div><b>Class of 2027 — in the studio</b><span>Designs for the class of 2027 are being finalised with each school. The first pieces will appear here soon.</span></div><a href="contact.html?type=Grad%20Project">Start your class project →</a></div>';
+grid26.innerHTML = arch.map(function(p,i){return card(p,i,true);}).join('');
+var grid=document.getElementById('catalogue');
 
+(function(){var n=products.length;document.getElementById('count').textContent=pad(n)+(n===1?' piece':' pieces');})();
 /* school filter */
 var chips=document.getElementById('chips');
 chips.innerHTML = '<button type="button" class="chip on" data-f="all">All schools</button>'
@@ -478,20 +591,37 @@ chips.addEventListener('click',function(e){
 /* ── product view ── */
 var pv=document.getElementById('pv'), cur=0, lastFocus=null;
 var SIZES=['XS','S','M','L','XL','XXL'];
+/* size charts (garment measurements, cm) — from the Endless hoodie spec used in the student portal */
+var CHARTS={
+  hoodie:{title:'Size chart — Hoodies',cols:['Size','Chest (A)','Length (B)','Sleeve (C)','Shoulder (D)'],
+    rows:[['XS',64,58,52.5,30],['S',66,61,54.5,32],['M',68,64,58.5,34],['L',71,67,58.5,36],['XL',74,70,60.5,38]],
+    note:'Measurements are of the garment, not the body. For a relaxed fit, size up one.'}
+};
+var API='/api/studio-checkout', unlocked={}, qty=1;
+function eur(n){return '€'+Number(n).toFixed(2);}
 function show(i){
   cur=(i+products.length)%products.length; var p=products[cur];
-  document.getElementById('pvNo').textContent='N° '+pad(cur+1)+' / '+pad(products.length)+' · Class of 2027';
+  var archived=p.year!==CURRENT, list=archived?arch:cur27, k=list.indexOf(p);
+  document.getElementById('pvNo').textContent='N° '+pad(k+1)+' / '+pad(list.length)+' · Class of '+p.year+(archived?' · Archive':'');
+  ['pvSizes','pvSzLbl','pvBuy','pvFine'].forEach(function(id){document.getElementById(id).hidden=archived;});
+  document.getElementById('pvClosed').hidden=!archived;
   document.getElementById('pvSchool').textContent=SCHOOLS[p.school];
   document.getElementById('pvName').textContent=p.name;
   document.getElementById('pvCol').textContent=p.colour;
   document.getElementById('pvDesc').textContent=p.desc;
   document.getElementById('pvSpecs').innerHTML=[['School',p.school]].concat(p.specs).concat([['Colour',p.colour]]).map(function(s){
     return '<li><span>'+s[0]+'</span><i></i><span>'+s[1]+'</span></li>';}).join('');
-  document.getElementById('pvSizes').innerHTML=SIZES.map(function(s){return '<button type="button">'+s+'</button>';}).join('');
+  document.getElementById('pvSizes').innerHTML=(p.sizes||SIZES).map(function(s){return '<button type="button">'+s+'</button>';}).join('');
   setMain(0);
   document.getElementById('pvThumbs').innerHTML = p.imgs.length>1 ? p.imgs.map(function(k,j){
     return '<button type="button" data-j="'+j+'" class="'+(j===0?'on':'')+'" aria-label="Photo '+(j+1)+'"><img src="'+src(k)+'" alt="" /></button>';}).join('') : '';
   var g=document.getElementById('gate'); g.classList.remove('open'); document.getElementById('gateMsg').textContent=''; document.getElementById('gateCode').value='';
+  var pr=document.getElementById('pvPrice'); pr.hidden=!(p.price&&!archived); if(p.price) pr.textContent=eur(p.price);
+  document.getElementById('pvChartBtn').hidden=!(p.chart&&!archived);
+  qty=1; document.getElementById('qVal').textContent='1'; document.getElementById('orderMsg').textContent='';
+  var o=document.getElementById('order'); o.classList.toggle('open',!archived&&!!unlocked[p.id]);
+  document.getElementById('pvBuy').hidden=archived||!!unlocked[p.id];
+  updateTotal();
   if(history.replaceState) history.replaceState(null,'','#'+p.id);
 }
 function setMain(j){
@@ -524,7 +654,7 @@ document.getElementById('pvSizes').addEventListener('click',function(e){
 });
 document.addEventListener('keydown',function(e){
   if(!pv.classList.contains('open')) return;
-  if(e.key==='Escape') closePv();
+  if(e.key==='Escape'){ if(document.getElementById('chartOv').classList.contains('open')) closeChart(); else closePv(); }
   if(e.key==='ArrowRight' && document.activeElement.id!=='gateCode') show(cur+1);
   if(e.key==='ArrowLeft' && document.activeElement.id!=='gateCode') show(cur-1);
 });
@@ -533,14 +663,61 @@ document.addEventListener('keydown',function(e){
 document.getElementById('pvBuy').addEventListener('click',function(){
   var g=document.getElementById('gate'); g.classList.add('open'); document.getElementById('gateCode').focus();
 });
+function post(body){
+  return fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+    .then(function(r){return r.json().then(function(j){j._status=r.status;return j;});});
+}
+function selectedSize(){var b=document.querySelector('#pvSizes button.on');return b?b.textContent:'';}
+function updateTotal(){
+  var p=products[cur]; if(!p) return;
+  document.getElementById('oTotal').textContent=eur((p.price||0)*qty);
+  var sz=selectedSize();
+  document.getElementById('oSum').textContent=(sz?'Size: '+sz:'Choose a size above')+' · '+qty+' × '+eur(p.price||0);
+}
 document.getElementById('gate').addEventListener('submit',function(e){
   e.preventDefault();
-  var v=document.getElementById('gateCode').value.trim(), m=document.getElementById('gateMsg');
+  var p=products[cur], v=document.getElementById('gateCode').value.trim(), m=document.getElementById('gateMsg');
   m.classList.remove('err');
   if(!v){ m.textContent='Please enter your class code.'; return; }
   m.textContent='Checking…';
-  setTimeout(function(){ m.classList.add('err'); m.textContent='Invalid or expired code — check with your class rep.'; },900);
+  post({action:'verify',productId:p.id,code:v}).then(function(j){
+    if(!j.ok){ m.classList.add('err'); m.textContent=j.error||'Invalid or expired code — check with your class rep.'; return; }
+    unlocked[p.id]=v; m.textContent='';
+    document.getElementById('gate').classList.remove('open');
+    document.getElementById('pvBuy').hidden=true;
+    document.getElementById('order').classList.add('open'); updateTotal();
+    document.getElementById('oName').focus();
+  }).catch(function(){ m.classList.add('err'); m.textContent='Could not reach the server — please try again.'; });
 });
+document.getElementById('pvSizes').addEventListener('click',function(){ var m=document.getElementById('orderMsg'); if(m.classList.contains('err')) m.textContent=''; setTimeout(updateTotal,0); });
+document.getElementById('qMinus').addEventListener('click',function(){ if(qty>1){qty--;document.getElementById('qVal').textContent=qty;updateTotal();} });
+document.getElementById('qPlus').addEventListener('click',function(){ if(qty<5){qty++;document.getElementById('qVal').textContent=qty;updateTotal();} });
+document.getElementById('order').addEventListener('submit',function(e){
+  e.preventDefault();
+  var p=products[cur], m=document.getElementById('orderMsg'), btn=document.getElementById('payBtn');
+  var name=document.getElementById('oName').value.trim(), email=document.getElementById('oEmail').value.trim(), size=selectedSize();
+  m.classList.add('err');
+  if(!size){ m.textContent='Please choose a size above.'; return; }
+  if(name.length<2){ m.textContent='Please enter your full name.'; return; }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ m.textContent='Please enter a valid email address.'; return; }
+  m.classList.remove('err'); m.textContent='Starting secure payment…'; btn.disabled=true;
+  post({action:'pay',productId:p.id,code:unlocked[p.id],name:name,email:email,size:size,quantity:qty}).then(function(j){
+    if(j.checkoutUrl){ window.location.href=j.checkoutUrl; return; }
+    btn.disabled=false; m.classList.add('err'); m.textContent=j.error||'Payment could not be started. Please try again.';
+  }).catch(function(){ btn.disabled=false; m.classList.add('err'); m.textContent='Could not reach the payment service — please try again.'; });
+});
+/* size chart */
+document.getElementById('pvChartBtn').addEventListener('click',function(){
+  var c=CHARTS[products[cur].chart]; if(!c) return;
+  document.getElementById('chartTitle').textContent=c.title;
+  document.getElementById('chartTable').innerHTML='<thead><tr>'+c.cols.map(function(h){return '<th>'+h+'</th>';}).join('')+'</tr></thead><tbody>'
+    +c.rows.map(function(r){return '<tr>'+r.map(function(v){return '<td>'+v+'</td>';}).join('')+'</tr>';}).join('')+'</tbody>';
+  document.getElementById('chartNote').textContent=c.note;
+  document.getElementById('chartOv').classList.add('open');
+});
+function closeChart(){document.getElementById('chartOv').classList.remove('open');}
+document.getElementById('chartClose').addEventListener('click',closeChart);
+document.getElementById('chartOv').addEventListener('click',function(e){ if(e.target===this) closeChart(); });
 
 /* deep link: graduation-studio#ise-black opens that piece */
 if(location.hash && byId(location.hash.slice(1))) openPv(location.hash.slice(1));
@@ -562,7 +739,7 @@ if('ResizeObserver' in window){
 } else { prints.forEach(rough); }
 
 /* ticker */
-var items=["Graduation Studio","Class of 2027 — Current Projects","International School Eindhoven","International School Almere","Erasmus University College","Amsterdam International Community School","Always Grateful"];
+var items=["Graduation Studio","Class of 2027 — Current Projects","British School of Amsterdam","International School Eindhoven","International School Almere","Erasmus University College","Amsterdam International Community School","Always Grateful"];
 var t=document.getElementById('ticker');
 if(t){var b=items.map(function(x){return '<span>'+x+'<span class="dot"> ◦ </span></span>';}).join('');t.innerHTML=b+b;}
 var lang=document.getElementById('lang');
