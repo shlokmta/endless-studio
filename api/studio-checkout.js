@@ -63,6 +63,17 @@ module.exports = async (req, res) => {
   try { body = typeof req.body === "string" ? JSON.parse(req.body) : (req.body || {}); }
   catch (_) { res.status(400).json({ error: "Invalid request" }); return; }
 
+  // setup check: which settings exist (true/false only — never the values)
+  if (body.action === "status") {
+    res.status(200).json({
+      MOLLIE_API_KEY: !!process.env.MOLLIE_API_KEY,
+      CLASS_CODES: Object.keys(classCodes()),
+      GOOGLE_SHEET_URL: /^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/.test(process.env.GOOGLE_SHEET_URL || "") ? "set (Apps Script /exec)" : (process.env.GOOGLE_SHEET_URL ? "set but not an Apps Script /exec URL" : "missing"),
+      RESEND_API_KEY: !!process.env.RESEND_API_KEY,
+    });
+    return;
+  }
+
   const product = CATALOG[body.productId];
   if (!product) { res.status(404).json({ error: "This piece is not open for orders." }); return; }
 
