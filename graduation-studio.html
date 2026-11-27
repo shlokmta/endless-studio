@@ -191,6 +191,14 @@
   .qty span{min-width:28px;text-align:center;font-family:var(--mono);font-size:.85rem}
   .o-total{font-family:var(--mono);font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;text-align:right}
   .o-total b{display:block;font-size:1.25rem;letter-spacing:0}
+  .o-lines{margin-top:1rem;border-top:1px solid rgba(21,20,18,.18)}
+  .o-line{display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:.55rem 0;border-bottom:1px solid rgba(21,20,18,.18)}
+  .o-line span{font-family:var(--mono);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+  .o-line .ch{display:flex;gap:.3rem;flex-wrap:wrap;justify-content:flex-end}
+  .o-line .ch button{font-family:var(--mono);font-size:.62rem;min-width:38px;padding:.45rem .4rem;border:1.5px solid rgba(21,20,18,.25);background:transparent;cursor:pointer}
+  .o-line .ch button:hover{border-color:var(--s-ink)}
+  .o-line .ch button.on{background:var(--s-ink);color:var(--sheet);border-color:var(--s-ink)}
+  .o-line.miss span{color:#b23b2e}
   .o-sum{font-family:var(--mono);font-size:.6rem;letter-spacing:.06em;text-transform:uppercase;color:var(--s-ink-2);margin-top:.8rem}
   .pay{margin-top:.9rem}
   .pay:disabled{opacity:.55;cursor:progress}
@@ -436,6 +444,7 @@
                 <div class="qty"><button type="button" id="qMinus" aria-label="Less">−</button><span id="qVal">1</span><button type="button" id="qPlus" aria-label="More">+</button></div></div>
               <div class="o-total">Total<b id="oTotal">€0.00</b></div>
             </div>
+            <div class="o-lines" id="oLines"></div>
             <div class="o-sum" id="oSum">Size: —</div>
             <button type="submit" class="buy pay" id="payBtn">Pay with iDEAL →</button>
             <div class="gate-msg" id="orderMsg"></div>
@@ -621,10 +630,11 @@ function show(i){
   var g=document.getElementById('gate'); g.classList.remove('open'); document.getElementById('gateMsg').textContent=''; document.getElementById('gateCode').value='';
   var pr=document.getElementById('pvPrice'); pr.hidden=!(p.price&&!archived); if(p.price) pr.textContent=eur(p.price);
   document.getElementById('pvChartBtn').hidden=!(p.chart&&!archived);
-  qty=1; document.getElementById('qVal').textContent='1'; document.getElementById('orderMsg').textContent='';
+  qty=1; lineSizes=['']; document.getElementById('qVal').textContent='1'; document.getElementById('orderMsg').textContent='';
   var o=document.getElementById('order'); o.classList.toggle('open',!archived&&!!unlocked[p.id]);
   document.getElementById('pvBuy').hidden=archived||!!unlocked[p.id];
-  updateTotal();
+  setOrdering(!archived&&!!unlocked[p.id]);
+  renderLines(); updateTotal();
   if(history.replaceState) history.replaceState(null,'','#'+p.id);
 }
 function setMain(j){
@@ -671,11 +681,31 @@ function post(body){
     .then(function(r){return r.json().then(function(j){j._status=r.status;return j;});});
 }
 function selectedSize(){var b=document.querySelector('#pvSizes button.on');return b?b.textContent:'';}
+var lineSizes=[''];
+/* while the order form is open, sizes are picked per hoodie inside it */
+function setOrdering(on){
+  document.getElementById('pvSizes').hidden=on;
+  document.getElementById('pvSzLbl').style.visibility=on?'hidden':'';
+}
+function renderLines(){
+  var p=products[cur]; if(!p) return;
+  var opts=p.sizes||SIZES;
+  document.getElementById('oLines').innerHTML=lineSizes.map(function(sz,i){
+    return '<div class="o-line'+(sz?'':' pending')+'" data-i="'+i+'"><span>Hoodie '+(i+1)+'</span><div class="ch">'
+      +opts.map(function(o){return '<button type="button" data-s="'+o+'" class="'+(o===sz?'on':'')+'">'+o+'</button>';}).join('')+'</div></div>';
+  }).join('');
+}
+document.getElementById('oLines').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-s]'); if(!b) return;
+  var i=+b.closest('.o-line').getAttribute('data-i'); lineSizes[i]=b.getAttribute('data-s');
+  var m=document.getElementById('orderMsg'); if(m.classList.contains('err')) m.textContent='';
+  renderLines(); updateTotal();
+});
 function updateTotal(){
   var p=products[cur]; if(!p) return;
   document.getElementById('oTotal').textContent=eur((p.price||0)*qty);
-  var sz=selectedSize();
-  document.getElementById('oSum').textContent=(sz?'Size: '+sz:'Choose a size above')+' · '+qty+' × '+eur(p.price||0);
+  var chosen=lineSizes.filter(Boolean);
+  document.getElementById('oSum').textContent=(chosen.length?'Sizes: '+chosen.join(', '):'Choose a size for each hoodie')+' · '+qty+' × '+eur(p.price||0);
 }
 document.getElementById('gate').addEventListener('submit',function(e){
   e.preventDefault();
@@ -688,23 +718,24 @@ document.getElementById('gate').addEventListener('submit',function(e){
     unlocked[p.id]=v; m.textContent='';
     document.getElementById('gate').classList.remove('open');
     document.getElementById('pvBuy').hidden=true;
-    document.getElementById('order').classList.add('open'); updateTotal();
+    lineSizes=[selectedSize()]; qty=1; document.getElementById('qVal').textContent='1';
+    document.getElementById('order').classList.add('open'); setOrdering(true); renderLines(); updateTotal();
     document.getElementById('oName').focus();
   }).catch(function(){ m.classList.add('err'); m.textContent='Could not reach the server — please try again.'; });
 });
-document.getElementById('pvSizes').addEventListener('click',function(){ var m=document.getElementById('orderMsg'); if(m.classList.contains('err')) m.textContent=''; setTimeout(updateTotal,0); });
-document.getElementById('qMinus').addEventListener('click',function(){ if(qty>1){qty--;document.getElementById('qVal').textContent=qty;updateTotal();} });
-document.getElementById('qPlus').addEventListener('click',function(){ if(qty<5){qty++;document.getElementById('qVal').textContent=qty;updateTotal();} });
+document.getElementById('qMinus').addEventListener('click',function(){ if(qty>1){qty--;lineSizes.pop();document.getElementById('qVal').textContent=qty;renderLines();updateTotal();} });
+document.getElementById('qPlus').addEventListener('click',function(){ if(qty<5){qty++;lineSizes.push(lineSizes[lineSizes.length-1]||'');document.getElementById('qVal').textContent=qty;renderLines();updateTotal();} });
 document.getElementById('order').addEventListener('submit',function(e){
   e.preventDefault();
   var p=products[cur], m=document.getElementById('orderMsg'), btn=document.getElementById('payBtn');
-  var name=document.getElementById('oName').value.trim(), email=document.getElementById('oEmail').value.trim(), size=selectedSize();
+  var name=document.getElementById('oName').value.trim(), email=document.getElementById('oEmail').value.trim();
   m.classList.add('err');
-  if(!size){ m.textContent='Please choose a size above.'; return; }
+  var missing=lineSizes.indexOf('');
+  if(missing>-1){ m.textContent='Please choose a size for hoodie '+(missing+1)+'.'; document.querySelectorAll('.o-line')[missing].classList.add('miss'); return; }
   if(name.length<2){ m.textContent='Please enter your full name.'; return; }
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ m.textContent='Please enter a valid email address.'; return; }
   m.classList.remove('err'); m.textContent='Starting secure payment…'; btn.disabled=true;
-  post({action:'pay',productId:p.id,code:unlocked[p.id],name:name,email:email,size:size,quantity:qty}).then(function(j){
+  post({action:'pay',productId:p.id,code:unlocked[p.id],name:name,email:email,sizes:lineSizes.slice(),quantity:qty}).then(function(j){
     if(j.checkoutUrl){ window.location.href=j.checkoutUrl; return; }
     btn.disabled=false; m.classList.add('err'); m.textContent=j.error||'Payment could not be started. Please try again.';
   }).catch(function(){ btn.disabled=false; m.classList.add('err'); m.textContent='Could not reach the payment service — please try again.'; });
