@@ -5,7 +5,8 @@
 //  Two actions, both checked on the SERVER:
 //    { action:"verify", productId, code }
 //        → { ok:true, price, sizes }      if the class code is right
-//    { action:"pay", productId, code, name, email, size, quantity }
+//    { action:"pay", productId, code, name, email, sizes:["S","M"] }
+//        (one size per hoodie; older clients may send size + quantity)
 //        → { checkoutUrl, orderRef }      Mollie hosted checkout
 //
 //  • Class codes are NOT in this file (the GitHub repo is public).
@@ -79,13 +80,18 @@ module.exports = async (req, res) => {
   // ── pay: validate everything server-side ──
   const name = String(body.name || "").trim().slice(0, 80);
   const email = String(body.email || "").trim().slice(0, 120);
-  const size = String(body.size || "").trim().toUpperCase();
-  const quantity = parseInt(body.quantity, 10);
+  // one size per hoodie, e.g. ["S","M","M"]; fall back to size × quantity
+  let sizes = Array.isArray(body.sizes) ? body.sizes
+            : Array(Math.max(0, parseInt(body.quantity, 10) || 0)).fill(body.size);
+  sizes = sizes.map(s => String(s || "").trim().toUpperCase());
+  const quantity = sizes.length;
 
   if (name.length < 2) { res.status(400).json({ error: "Please enter your full name." }); return; }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { res.status(400).json({ error: "Please enter a valid email address." }); return; }
-  if (!product.sizes.includes(size)) { res.status(400).json({ error: "Please choose a size." }); return; }
   if (!(quantity >= 1 && quantity <= MAX_QTY)) { res.status(400).json({ error: `Quantity must be between 1 and ${MAX_QTY}.` }); return; }
+  if (!sizes.every(s => product.sizes.includes(s))) { res.status(400).json({ error: "Please choose a size for each hoodie." }); return; }
+  // sorted like the size chart, e.g. "S, M, M"
+  const size = sizes.slice().sort((a, b) => product.sizes.indexOf(a) - product.sizes.indexOf(b)).join(", ");
   if (!process.env.MOLLIE_API_KEY) { res.status(500).json({ error: "Payments are not configured." }); return; }
 
   const value = (product.price * quantity).toFixed(2);
